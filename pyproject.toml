@@ -1,0 +1,58 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "clinical-study-protocol-generator-cli"
+version = "1.0.0"
+description = "Zero-dependency Python CLI that scaffolds complete clinical study protocols for eight study designs, with reporting-checklist maps, sample-size estimates and copy-ready PubMed / Europe PMC queries"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Rex", email = "871922384@qq.com" }]
+keywords = [
+    "clinical research",
+    "study protocol",
+    "PICO",
+    "CONSORT",
+    "PRISMA",
+    "STROBE",
+    "STARD",
+    "TRIPOD",
+    "PubMed",
+    "MeSH",
+    "sample size",
+    "biostatistics",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Healthcare Industry",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Medical Science Apps.",
+    "Topic :: Documentation",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://jikeyan.cn/checklists/"
+Repository = "https://github.com/871922384/clinical-study-protocol-generator-cli"
+Issues = "https://github.com/871922384/clinical-study-protocol-generator-cli/issues"
+Changelog = "https://github.com/871922384/clinical-study-protocol-generator-cli/releases"
+
+[project.scripts]
+clinical-protocol = "clinical_protocol_cli.cli:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+clinical_protocol_cli = ["py.typed"]
