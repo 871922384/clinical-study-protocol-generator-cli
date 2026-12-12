@@ -46,7 +46,7 @@ def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="clinical-protocol",
         description=(
-            "Generate a complete clinical study protocol blueprint for eight designs, "
+            "Generate a complete clinical study protocol blueprint for ten designs, "
             "with reporting-checklist maps, sample-size estimates and copy-ready PubMed queries."
         ),
     )
@@ -66,7 +66,7 @@ def _build_parser() -> argparse.ArgumentParser:
     gen.add_argument("--dropout", type=float, default=0.0, help="anticipated dropout proportion (default: 0)")
     _add_common(gen)
 
-    designs = sub.add_parser("designs", help="list the eight designs and their standards")
+    designs = sub.add_parser("designs", help="list the ten designs and their standards")
     _add_common(designs)
 
     query = sub.add_parser("pubmed-query", help="build a copy-ready PubMed / Europe PMC query")

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 
-from .designs import CHECKLIST_SITE
+from .designs import CHECKLIST_SITE, DESIGN_KEYS
 from .protocol import BOUNDARY_EN, BOUNDARY_ZH, ProtocolPlan
 from .queries import QuerySet
 
@@ -260,14 +260,15 @@ def render_designs_markdown(lang: str = "zh") -> str:
     from .designs import DESIGNS
 
     lines = [
-        _pick("# 支持的 8 种临床研究设计", "# The eight supported study designs", lang),
+        _pick("# 支持的 10 种临床研究设计", "# The ten supported study designs", lang),
         "",
         f"> {_pick(BOUNDARY_ZH, BOUNDARY_EN, lang)}",
         "",
         _pick("| 设计 | 名称 | 报告规范 | 核心统计方法 |", "| Design | Name | Reporting standard | Core methods |", lang),
         "| --- | --- | --- | --- |",
     ]
-    for key, design in DESIGNS.items():
+    for key in DESIGN_KEYS:
+        design = DESIGNS[key]
         methods = design.primary_analysis_zh if lang == "zh" else design.primary_analysis_en
         lines.append(
             f"| `{key}` | {_pick(design.name_zh, design.name_en, lang)} | {' / '.join(design.standards)} | {methods[0]} |"
@@ -281,7 +282,7 @@ def render_designs_json() -> str:
 
     payload = {
         "schema": "clinical-protocol-designs/v1",
-        "designs": [design.as_dict() for design in DESIGNS.values()],
+        "designs": [DESIGNS[key].as_dict() for key in DESIGN_KEYS],
         "boundary": {"zh": BOUNDARY_ZH, "en": BOUNDARY_EN},
     }
     return json.dumps(payload, ensure_ascii=False, indent=2) + "\n"
@@ -295,14 +296,15 @@ def render_designs_tex(lang: str = "zh") -> str:
         r"\usepackage[margin=1in]{geometry}",
         r"\usepackage{longtable}",
         r"\begin{document}",
-        r"\section*{" + tex_escape(_pick("支持的 8 种临床研究设计", "The eight supported study designs", lang)) + "}",
+        r"\section*{" + tex_escape(_pick("支持的 10 种临床研究设计", "The ten supported study designs", lang)) + "}",
         r"\begin{longtable}{llll}",
         r"\hline",
         tex_escape(_pick("设计", "Design", lang)) + " & " + tex_escape(_pick("名称", "Name", lang)) + " & "
         + tex_escape(_pick("报告规范", "Standard", lang)) + " & " + tex_escape(_pick("核心统计方法", "Core method", lang)) + r" \\",
         r"\hline",
     ]
-    for key, design in DESIGNS.items():
+    for key in DESIGN_KEYS:
+        design = DESIGNS[key]
         methods = design.primary_analysis_zh if lang == "zh" else design.primary_analysis_en
         out.append(
             tex_escape(key) + " & " + tex_escape(_pick(design.name_zh, design.name_en, lang)) + " & "

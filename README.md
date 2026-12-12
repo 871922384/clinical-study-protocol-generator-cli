@@ -1,6 +1,6 @@
 # clinical-study-protocol-generator-cli
 
-**One command, a complete clinical study protocol skeleton — for eight study designs, in Chinese or English, as Markdown, JSON or LaTeX.**
+**One command, a complete clinical study protocol skeleton — for ten study designs, in Chinese or English, as Markdown, JSON or LaTeX.**
 
 `clinical-protocol` turns a topic, a PICO/PECO sketch and a MeSH slug into a
 structured protocol blueprint: eligibility placeholders, primary and secondary
@@ -23,7 +23,7 @@ Zero third-party runtime dependencies. Python 3.10 or newer.
 ## Why this tool
 
 Writing a protocol from a blank page is where studies lose time and rigour.
-The eight designs below cover most clinical research, yet each needs a different
+The ten designs below cover most clinical research, yet each needs a different
 reporting standard, a different estimand and a different statistical plan. This
 CLI fixes the structure once, so the investigator fills in content rather than
 re-inventing scaffolding.
@@ -38,18 +38,20 @@ re-inventing scaffolding.
 - **Bilingual by design.** `--lang zh` and `--lang en` produce native output,
   not a machine translation.
 
-## The eight designs
+## The ten designs
 
 | Key | 中文 | English | Reporting standard | Sample-size method |
 | --- | --- | --- | --- | --- |
 | `rct` | 随机对照试验 | Randomised controlled trial | CONSORT 2010 + SPIRIT 2013 | two proportions / two means |
 | `meta-analysis` | 系统综述与 Meta 分析 | Systematic review and meta-analysis | PRISMA 2020 + PRISMA-P | pooled precision (k studies) |
+| `systematic-review` | 系统综述（叙述性综合） | Systematic review (narrative synthesis) | PRISMA 2020 + PRISMA-P | pooled precision (k studies) |
 | `cohort` | 队列研究 | Cohort study | STROBE | two proportions |
 | `case-control` | 病例对照研究 | Case-control study | STROBE | two proportions |
 | `cross-sectional` | 横断面现况研究 | Cross-sectional study | STROBE | single proportion |
 | `diagnostic` | 诊断准确性研究 | Diagnostic accuracy study | STARD 2015 | sensitivity precision |
 | `survival` | 生存分析 | Survival analysis | STROBE + CONSORT | Schoenfeld events |
 | `prediction-model` | 临床预测模型 | Clinical prediction model | TRIPOD | events-per-variable |
+| `case-report` | 病例报告 | Case report | CARE 2013 | descriptive (no power calculation) |
 
 ## Install
 
@@ -84,7 +86,7 @@ Options:
 
 | Flag | Meaning |
 | --- | --- |
-| `--design` | One of the eight keys above |
+| `--design` | One of the ten keys above |
 | `--topic` | Working title or research question |
 | `--population`, `--intervention`, `--comparator`, `--outcome` | PICO/PECO elements; empty values become a placeholder |
 | `--mesh-slug` | Optional MeSH descriptor slug, e.g. `d003920-diabetes-mellitus`; enables the site deep link and derives the query term |
@@ -100,7 +102,7 @@ clinical-protocol designs --lang en --format md
 clinical-protocol designs --format json
 ```
 
-Lists the eight designs with their reporting standards and core statistical
+Lists the ten designs with their reporting standards and core statistical
 methods. Supports the same `--lang`, `--format` and `--out` flags.
 
 ### `pubmed-query`
@@ -177,7 +179,7 @@ print(plan.sample_size.value)
 python3 -m unittest discover -s tests -v
 ```
 
-The suite covers all eight designs × two languages × three formats, query
+The suite covers all ten designs × two languages × three formats, query
 syntax and URL encoding, slug validation, sample-size edge cases, CLI exit
 codes, file output, and a repository-wide compliance scan for prohibited
 claims. CI runs Python 3.10–3.13 and builds a wheel.
@@ -204,7 +206,7 @@ Part of a small open clinical-research ecosystem:
 
 `clinical-study-protocol-generator-cli` 是零依赖的临床研究方案生成 CLI。输入研究设计、主题与 PICO/PECO 要素，即可生成结构化方案骨架：纳排标准占位、主要与次要终点、逐章报告规范核对清单（CONSORT / SPIRIT / PRISMA 2020 / PRISMA-P / STROBE / STARD 2015 / TRIPOD）、主分析与敏感性分析计划、解析样本量估算、可直接复制的 PubMed 布尔检索式与 Europe PMC 检索式、投稿时间线，以及 `jikeyan.cn/checklists/` 与 MeSH × 设计页直链。
 
-- 覆盖 8 种设计：`rct`、`meta-analysis`、`cohort`、`case-control`、`cross-sectional`、`diagnostic`、`survival`、`prediction-model`。
+- 覆盖 10 种设计：`rct`、`meta-analysis`、`systematic-review`、`cohort`、`case-control`、`cross-sectional`、`diagnostic`、`survival`、`prediction-model`、`case-report`。
 - 三种输出：Markdown、JSON（`clinical-protocol/v1`）与 LaTeX；中英双语 `--lang zh|en`。
 - 三种命令：`generate`、`designs`、`pubmed-query`，均支持 `--out` 写文件。
 - 仅作科研教学与方案撰写脚手架，不含患者级 PHI，不替代伦理/IRB 审查、统计师复核或临床诊疗建议；不发布商业引文指标，不宣称机构背书。

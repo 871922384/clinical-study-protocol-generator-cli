@@ -1,6 +1,6 @@
-"""Catalogue of the eight supported clinical study designs.
+"""Catalogue of the ten supported clinical study designs.
 
-The eight design keys are the same ones used by the public
+The ten design keys are the same ones used by the public
 ``global.jikeyan.cn`` MeSH x design matrix, so every generated link and query
 resolves against a real page. The PubMed fragments are the exact NLM Boolean
 blocks used by that matrix; the Europe PMC blocks are their free-text
@@ -194,6 +194,27 @@ _STANDARDS: dict[str, ReportingStandard] = {
             ("other", "其他信息：注册、资助、数据与代码", "Other information: registration, funding, data and code"),
         ),
     ),
+    "CARE": ReportingStandard(
+        key="CARE",
+        name_zh="CARE 2013 病例报告报告规范",
+        name_en="CARE 2013 statement for case reports",
+        items=13,
+        sections=(
+            ("title-abstract", "标题与摘要：病例的新颖点与要点", "Title and abstract: novelty and key points"),
+            ("keywords", "关键词", "Keywords"),
+            ("introduction", "引言：背景与病例价值", "Introduction: background and why the case matters"),
+            ("patient-information", "患者信息：人口学、主诉、既往史", "Patient information: demographics, presentation, history"),
+            ("clinical-findings", "临床发现：查体与重要检查", "Clinical findings: examination and key investigations"),
+            ("timeline", "时间线：按日期或阶段梳理", "Timeline: dated or staged course"),
+            ("diagnostic-assessment", "诊断评估：鉴别诊断与推理", "Diagnostic assessment: differential and reasoning"),
+            ("therapeutic-intervention", "治疗干预：方案、剂量与调整", "Therapeutic intervention: regimen, dose and changes"),
+            ("follow-up", "随访与结局", "Follow-up and outcomes"),
+            ("discussion", "讨论：证据、局限与教训", "Discussion: evidence, limitations and lessons"),
+            ("patient-perspective", "患者视角", "Patient perspective"),
+            ("informed-consent", "知情同意", "Informed consent"),
+            ("other", "其他：利益冲突与资助", "Other: conflicts of interest and funding"),
+        ),
+    ),
 }
 
 #: Exact NLM Boolean blocks used by the public MeSH x design matrix.
@@ -205,6 +226,11 @@ DESIGN_QUERIES: Mapping[str, str] = {
     "meta-analysis": (
         'Meta-Analysis[ptyp] OR Systematic Review[ptyp] OR "meta-analysis"[tiab] '
         'OR "systematic review"[tiab]'
+    ),
+    "systematic-review": (
+        '"Systematic Review"[ptyp] OR "systematic review"[tiab] '
+        'OR "systematic reviews as topic"[MeSH Terms] OR PRISMA[tiab] '
+        'OR "scoping review"[tiab]'
     ),
     "cohort": (
         "Cohort Studies[MeSH Terms] OR cohort[tiab] OR longitudinal[tiab] "
@@ -232,6 +258,10 @@ DESIGN_QUERIES: Mapping[str, str] = {
         'OR "clinical prediction rule"[tiab] OR "risk prediction"[tiab] '
         'OR "risk score"[tiab] OR nomogram[tiab]'
     ),
+    "case-report": (
+        '"Case Reports"[ptyp] OR "case report"[tiab] OR "case series"[tiab] '
+        'OR "case reports as topic"[MeSH Terms]'
+    ),
 }
 
 #: Free-text Europe PMC equivalents of the PubMed blocks above.
@@ -242,6 +272,10 @@ EUROPEPMC_QUERIES: Mapping[str, str] = {
     ),
     "meta-analysis": (
         '(TITLE_ABS:"meta-analysis" OR TITLE_ABS:"systematic review")'
+    ),
+    "systematic-review": (
+        '(TITLE_ABS:"systematic review" OR TITLE_ABS:PRISMA '
+        'OR TITLE_ABS:"scoping review")'
     ),
     "cohort": (
         '(TITLE_ABS:cohort OR TITLE_ABS:longitudinal OR TITLE_ABS:prospective '
@@ -266,6 +300,10 @@ EUROPEPMC_QUERIES: Mapping[str, str] = {
         '(TITLE_ABS:"prediction model" OR TITLE_ABS:"clinical prediction rule" '
         'OR TITLE_ABS:"risk prediction" OR TITLE_ABS:"risk score" '
         "OR TITLE_ABS:nomogram)"
+    ),
+    "case-report": (
+        '(PUB_TYPE:"Case Reports" OR TITLE_ABS:"case report" '
+        'OR TITLE_ABS:"case series")'
     ),
 }
 
@@ -695,9 +733,112 @@ DESIGNS: dict[str, Design] = {
         ("须区分开发集与验证集，避免在同一数据上评估", "报告预测因子定义、缺失处理与模型可复现信息"),
         ("Separate development and validation data; never evaluate on the development set", "Report predictor definitions, missing-data handling and reproducible model details"),
     ),
+    "systematic-review": _d(
+        "systematic-review",
+        "系统综述（叙述性综合）",
+        "Systematic review (narrative synthesis)",
+        "二次研究",
+        "Evidence synthesis",
+        ("PRISMA", "PRISMA-P"),
+        "按预设框架综合的效应方向、一致性与证据确定性",
+        "Direction, consistency and certainty of evidence under a prespecified synthesis framework",
+        "主要结局的方向、一致性与证据确定性",
+        "Direction, consistency and certainty for the primary outcome",
+        (
+            "研究特征与人群差异",
+            "偏倚风险与方法学质量",
+            "异质性来源与亚组模式",
+            "证据确定性（GRADE）",
+        ),
+        (
+            "Study and population differences",
+            "Risk of bias and methodological quality",
+            "Sources of heterogeneity and subgroup patterns",
+            "Certainty of evidence (GRADE)",
+        ),
+        (
+            "按 SWiM 指南做叙述性综合，按结局分组呈现",
+            "预先定义综合框架与方向性结论规则",
+            "不强行合并不可比的研究",
+        ),
+        (
+            "Narrative synthesis following the SWiM guidance, grouped by outcome",
+            "Prespecified synthesis framework and rules for directional conclusions",
+            "Do not pool studies that are not comparable",
+        ),
+        (
+            "若部分研究可合并，做固定效应与随机效应对照",
+            "留一法与不同偏倚风险阈值的敏感性分析",
+            "按干预、人群或随访时长做亚组分析",
+        ),
+        (
+            "Fixed-effect and random-effects comparison for the poolable subset",
+            "Leave-one-out and risk-of-bias threshold sensitivity analyses",
+            "Subgroup analyses by intervention, population or follow-up",
+        ),
+        "pooled_precision",
+        ("检索、筛选与综合流程须完整可复现并附 PRISMA 流程图", "叙述性结论不得写成强于证据的疗效声明"),
+        ("Document search, selection and synthesis so the review can be reproduced, with a PRISMA flow diagram", "Narrative conclusions must not claim more than the evidence supports"),
+    ),
+    "case-report": _d(
+        "case-report",
+        "病例报告",
+        "Case report",
+        "病例描述",
+        "Case description",
+        ("CARE",),
+        "单个或少量病例的临床过程、诊断推理与因果线索",
+        "Clinical course, diagnostic reasoning and causal clues in one or a few cases",
+        "病例结局与带时间线的临床过程",
+        "Case outcome and the dated clinical course",
+        (
+            "鉴别诊断与推理链",
+            "治疗反应与安全性信号",
+            "与既往文献的异同",
+        ),
+        (
+            "Differential diagnosis and reasoning chain",
+            "Treatment response and safety signals",
+            "Similarities and differences from prior reports",
+        ),
+        (
+            "按 CARE 2013 逐项描述，保留完整时间线",
+            "明确诊断依据、替代解释与因果推断边界",
+            "不计算组间效应量或显著性检验",
+        ),
+        (
+            "Describe every CARE 2013 element and keep a complete timeline",
+            "State the diagnostic basis, alternative explanations and limits of causal inference",
+            "Do not compute between-group effects or significance tests",
+        ),
+        (
+            "替代诊断与信息偏倚的逐条讨论",
+            "与已发表病例的对照表",
+            "患者视角与知情同意的补充说明",
+        ),
+        (
+            "Item-by-item discussion of alternative diagnoses and information bias",
+            "Comparison table against previously published cases",
+            "Patient perspective and informed-consent statement",
+        ),
+        "case_report",
+        ("病例报告用于提出假设，不用于推断疗效或因果", "必须取得并记录发表知情同意"),
+        ("A case report generates hypotheses; it does not establish efficacy or causation", "Obtain and document informed consent for publication"),
+    ),
 }
 
-DESIGN_KEYS: tuple[str, ...] = tuple(DESIGNS)
+DESIGN_KEYS: tuple[str, ...] = (
+    "rct",
+    "meta-analysis",
+    "systematic-review",
+    "cohort",
+    "case-control",
+    "cross-sectional",
+    "diagnostic",
+    "survival",
+    "prediction-model",
+    "case-report",
+)
 
 
 def get_design(key: str) -> Design:

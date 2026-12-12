@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-__version__ = "1.0.0"
+__version__ = "1.1.0"
 
 from .designs import (  # noqa: E402
     CHECKLIST_SITE,
@@ -32,6 +32,7 @@ from .render import (  # noqa: E402
 )
 from .sample_size import (  # noqa: E402
     SampleSizeResult,
+    case_report,
     diagnostic_accuracy,
     estimate,
     pooled_precision,
@@ -82,4 +83,5 @@ __all__ = [
     "survival_events",
     "prediction_epv",
     "pooled_precision",
+    "case_report",
 ]

@@ -22,12 +22,14 @@ BOUNDARY_EN = (
 _PICO_LABELS = {
     "rct": (("P", "研究人群", "Population"), ("I", "干预", "Intervention"), ("C", "对照", "Comparator"), ("O", "结局", "Outcome")),
     "meta-analysis": (("P", "研究人群", "Population"), ("I", "干预/暴露", "Intervention or exposure"), ("C", "对照", "Comparator"), ("O", "结局", "Outcome"), ("S", "研究设计", "Study design")),
+    "systematic-review": (("P", "研究人群", "Population"), ("I", "干预/暴露", "Intervention or exposure"), ("C", "对照", "Comparator"), ("O", "结局", "Outcome"), ("S", "研究设计", "Study design")),
     "cohort": (("P", "研究人群", "Population"), ("E", "暴露", "Exposure"), ("C", "非暴露对照", "Unexposed comparator"), ("O", "结局", "Outcome")),
     "case-control": (("P", "源人群", "Source population"), ("E", "既往暴露", "Past exposure"), ("C", "对照来源", "Control source"), ("O", "病例定义", "Case definition")),
     "cross-sectional": (("P", "目标人群", "Target population"), ("E", "暴露/特征", "Exposure or characteristic"), ("C", "参照组", "Reference group"), ("O", "患病/状态", "Prevalence or status")),
     "diagnostic": (("P", "受检人群", "Population"), ("I", "待评价试验", "Index test"), ("R", "参考标准", "Reference standard"), ("T", "目标疾病", "Target condition")),
     "survival": (("P", "研究人群", "Population"), ("E", "暴露/干预", "Exposure or intervention"), ("C", "对照", "Comparator"), ("O", "时间-事件终点", "Time-to-event outcome")),
     "prediction-model": (("P", "开发与验证人群", "Development and validation population"), ("I", "候选预测因子", "Candidate predictors"), ("O", "预测结局", "Predicted outcome"), ("T", "预测时间窗", "Prediction horizon")),
+    "case-report": (("P", "患者", "Patient"), ("I", "干预/暴露", "Intervention or exposure"), ("O", "结局", "Outcome"), ("T", "时间线", "Timeline")),
 }
 
 _TIMELINES = {
@@ -43,6 +45,13 @@ _TIMELINES = {
         ("第 1–2 月", "多库检索、去重、双人筛选", "Multi-database search, deduplication, duplicate screening"),
         ("第 2–4 月", "数据提取、偏倚评估", "Data extraction and risk-of-bias assessment"),
         ("第 4–5 月", "合并分析、敏感性分析、GRADE", "Pooling, sensitivity analyses and GRADE"),
+        ("第 5–6 月", "投稿与 PRISMA 2020 核对", "Submission and PRISMA 2020 checklist"),
+    ),
+    "systematic-review": (
+        ("第 0–1 月", "方案与 PRISMA-P 定稿、注册", "Protocol and PRISMA-P freeze, registration"),
+        ("第 1–2 月", "多库检索、去重、双人筛选", "Multi-database search, deduplication, duplicate screening"),
+        ("第 2–4 月", "数据提取、偏倚评估、SWiM 综合框架", "Data extraction, risk of bias and the SWiM synthesis framework"),
+        ("第 4–5 月", "叙述性综合、亚组与 GRADE", "Narrative synthesis, subgroup patterns and GRADE"),
         ("第 5–6 月", "投稿与 PRISMA 2020 核对", "Submission and PRISMA 2020 checklist"),
     ),
     "cohort": (
@@ -87,6 +96,12 @@ _TIMELINES = {
         ("第 18–24 月", "外部验证与再校准", "External validation and recalibration"),
         ("第 24–27 月", "投稿与 TRIPOD 核对", "Submission and TRIPOD checklist"),
     ),
+    "case-report": (
+        ("第 0–1 月", "知情同意、时间线与资料整理", "Informed consent, timeline and record assembly"),
+        ("第 1–2 月", "诊断推理与替代解释核查", "Diagnostic reasoning and alternative explanations"),
+        ("第 2–3 月", "CARE 逐项核对与文献对照", "CARE item-by-item check and literature comparison"),
+        ("第 3–4 月", "患者视角、投稿与同行评审", "Patient perspective, submission and peer review"),
+    ),
 }
 
 
@@ -126,7 +141,7 @@ class ProtocolPlan:
             values = [self.population, self.intervention, self.outcome, self.comparator]
         else:
             values = [self.population, self.intervention, self.comparator, self.outcome]
-        if self.design.key == "meta-analysis":
+        if self.design.key in ("meta-analysis", "systematic-review"):
             values.append("随机对照试验与前瞻性队列（待定）" if self.lang == "zh" else "RCTs and prospective cohorts (to be confirmed)")
         rows = []
         for (letter, zh, en), value in zip(self.pico_labels, values):

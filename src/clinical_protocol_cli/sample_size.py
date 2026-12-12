@@ -257,6 +257,26 @@ def pooled_precision(
     )
 
 
+def case_report(cases: int = 1) -> SampleSizeResult:
+    """Descriptive case count; a case report has no formal power calculation."""
+    if cases < 1:
+        raise ValueError("cases must be at least 1")
+    return SampleSizeResult(
+        method="case_report",
+        label_zh="病例报告（描述性，无样本量计算）",
+        label_en="Case report (descriptive, no sample-size calculation)",
+        value=cases,
+        detail_zh=(
+            f"本设计拟报告 {cases} 例；病例报告不做把握度计算，"
+            "重点在完整时间线、诊断推理与知情同意"
+        ),
+        detail_en=(
+            f"Planned descriptive report of {cases} case(s); no power calculation applies. "
+            "Focus on the complete timeline, diagnostic reasoning and informed consent."
+        ),
+    )
+
+
 def estimate(
     method: str,
     *,
@@ -273,6 +293,7 @@ def estimate(
         "survival_events": lambda: survival_events(0.70, alpha, power, 0.5, 0.50),
         "prediction_epv": lambda: prediction_epv(10, 0.20, 10),
         "pooled_precision": lambda: pooled_precision(10, 0.20, alpha),
+        "case_report": lambda: case_report(1),
     }
     try:
         factory = defaults[method]

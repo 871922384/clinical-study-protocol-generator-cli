@@ -56,12 +56,14 @@ BANNED_TERMS = (
 TOPICS = {
     "rct": "Remote blood-pressure monitoring",
     "meta-analysis": "Statins for primary prevention",
+    "systematic-review": "Nurse-led heart-failure education",
     "cohort": "Night-shift work and cardiometabolic risk",
     "case-control": "Prior statin use and severe infection",
     "cross-sectional": "Burnout prevalence among nurses",
     "diagnostic": "Point-of-care troponin for acute MI",
     "survival": "Immunotherapy and overall survival",
     "prediction-model": "ICU readmission risk model",
+    "case-report": "Rare immune reaction after a first dose",
 }
 
 
@@ -81,25 +83,27 @@ def make_plan(design: str, lang: str = "zh", fmt: str = "md", **kwargs) -> str:
 
 
 class TestCatalogue(unittest.TestCase):
-    def test_eight_designs_exact_keys(self):
+    def test_ten_designs_exact_keys(self):
         self.assertEqual(
             DESIGN_KEYS,
             (
                 "rct",
                 "meta-analysis",
+                "systematic-review",
                 "cohort",
                 "case-control",
                 "cross-sectional",
                 "diagnostic",
                 "survival",
                 "prediction-model",
+                "case-report",
             ),
         )
 
     def test_every_design_has_standard(self):
         for key, design in DESIGNS.items():
             self.assertTrue(design.standards, key)
-            self.assertIn(design.standards[0], {"CONSORT", "PRISMA", "STROBE", "STARD", "TRIPOD"})
+            self.assertIn(design.standards[0], {"CONSORT", "PRISMA", "STROBE", "STARD", "TRIPOD", "CARE"})
 
     def test_standard_mapping(self):
         self.assertEqual(get_design("rct").standards, ("CONSORT", "SPIRIT"))
@@ -107,6 +111,23 @@ class TestCatalogue(unittest.TestCase):
         self.assertEqual(get_design("diagnostic").standards, ("STARD",))
         self.assertEqual(get_design("prediction-model").standards, ("TRIPOD",))
         self.assertEqual(get_design("cross-sectional").standards, ("STROBE",))
+        self.assertEqual(get_design("systematic-review").standards, ("PRISMA", "PRISMA-P"))
+        self.assertEqual(get_design("case-report").standards, ("CARE",))
+
+    def test_new_designs_have_renderable_metadata(self) -> None:
+        for key in ("systematic-review", "case-report"):
+            with self.subTest(design=key):
+                design = get_design(key)
+                self.assertTrue(design.pubmed)
+                self.assertTrue(design.europepmc)
+                self.assertTrue(design.primary_analysis_en)
+                self.assertTrue(design.notes_en)
+
+    def test_case_report_sample_size_is_descriptive(self) -> None:
+        result = estimate("case_report")
+        self.assertEqual(result.method, "case_report")
+        self.assertEqual(result.value, 1)
+        self.assertIn("no power calculation", result.detail_en)
 
     def test_unknown_design_raises(self):
         with self.assertRaises(KeyError):
@@ -320,7 +341,7 @@ class TestRender(unittest.TestCase):
 
     def test_designs_listing_all_formats(self):
         self.assertIn("rct", render_designs_markdown("zh"))
-        self.assertEqual(len(json.loads(render_designs_json())["designs"]), 8)
+        self.assertEqual(len(json.loads(render_designs_json())["designs"]), 10)
         self.assertIn("longtable", render_designs_tex("en"))
 
     def test_query_listing_all_formats(self):
