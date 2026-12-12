@@ -200,6 +200,22 @@ Part of a small open clinical-research ecosystem:
 - No institutional endorsement or medical advice.
 - The output is a scaffold, never a finished protocol or an ethics submission.
 
+## 中文摘要
+
+`clinical-study-protocol-generator-cli` 是零依赖的临床研究方案生成 CLI。输入研究设计、主题与 PICO/PECO 要素，即可生成结构化方案骨架：纳排标准占位、主要与次要终点、逐章报告规范核对清单（CONSORT / SPIRIT / PRISMA 2020 / PRISMA-P / STROBE / STARD 2015 / TRIPOD）、主分析与敏感性分析计划、解析样本量估算、可直接复制的 PubMed 布尔检索式与 Europe PMC 检索式、投稿时间线，以及 `jikeyan.cn/checklists/` 与 MeSH × 设计页直链。
+
+- 覆盖 8 种设计：`rct`、`meta-analysis`、`cohort`、`case-control`、`cross-sectional`、`diagnostic`、`survival`、`prediction-model`。
+- 三种输出：Markdown、JSON（`clinical-protocol/v1`）与 LaTeX；中英双语 `--lang zh|en`。
+- 三种命令：`generate`、`designs`、`pubmed-query`，均支持 `--out` 写文件。
+- 仅作科研教学与方案撰写脚手架，不含患者级 PHI，不替代伦理/IRB 审查、统计师复核或临床诊疗建议；不发布商业引文指标，不宣称机构背书。
+
+```bash
+python3 -m pip install .
+clinical-protocol generate --design cohort --topic "夜班与心血管风险" \
+  --population "成年护士" --intervention "夜班暴露" --comparator "白班" \
+  --outcome "主要心血管事件" --mesh-slug d003920-diabetes-mellitus --lang zh
+```
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
