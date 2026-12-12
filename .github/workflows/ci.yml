@@ -52,7 +52,7 @@ jobs:
           from pathlib import Path
 
           designs = json.loads(Path("/tmp/designs.json").read_text())
-          assert len(designs["designs"]) == 8
+          assert len(designs["designs"]) == 10
           query = json.loads(Path("/tmp/query.json").read_text())
           assert query["pubmed_query"].startswith('("Diabetes Mellitus"[MeSH Terms])')
           assert "Boundary" in Path("/tmp/protocol.md").read_text()
